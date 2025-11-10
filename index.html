@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Melhoria - Pexe Multimarcas</title>
+    <!-- 1. Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Carrega a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 3. Configuração customizada do Tailwind para usar a fonte Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Aplica a fonte Inter como padrão e um fundo suave */
+        body {
+            font-family: 'Inter', 'sans-serif';
+            background-color: #f4f7f6; /* Um cinza-claro levemente esverdeado */
+        }
+        /* Estiliza o checkbox */
+        .task-checkbox:checked {
+            background-color: #2563eb; /* Azul quando marcado */
+            border-color: #2563eb;
+        }
+        .task-checkbox:checked + div > label {
+            text-decoration: line-through; /* Tacha o texto do label */
+            color: #6b7280; /* Cinza */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Cabeçalho -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Plano de Melhoria</h1>
+            <p class="text-lg text-gray-500 mt-1">Pexe Multimarcas | Novembro 2025</p>
+        </div>
+
+        <!-- Card de Progresso -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-base font-semibold text-green-600">Progresso Total</span>
+                <!-- O ID 'progressText' será atualizado pelo JavaScript -->
+                <span id="progressText" class="text-base font-semibold text-green-600">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <!-- O ID 'progressBar' será atualizado pelo JavaScript -->
+                <div id="progressBar" class="bg-green-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Ações (Cards) -->
+        <div class="space-y-4">
+
+            <!-- Ação 1: Contratação -->
+            <div class="bg-white rounded-xl shadow-md p-5 flex items-start space-x-4 transition-all hover:shadow-lg">
+                <input id="task1" type="checkbox" class="task-checkbox h-6 w-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 flex-shrink-0">
+                <div class="flex-1">
+                    <label for="task1" class="block text-lg font-semibold text-gray-800 cursor-pointer">
+                        Contratar Equipe de Marketing e Vendas
+                    </label>
+                    <p class="text-gray-600 text-sm mt-1">
+                        Buscar perfis para a vaga de marketing (tráfego pago) e complementar o time de vendedores (meta de 3 por loja).
+                    </p>
+                    <!-- Link Adicionado -->
+                    <a href="https://anamedeiros-tech.github.io/contrata-o.html/" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:text-blue-800 hover:underline mt-2 inline-block">
+                        Acessar Dashboard de Contratação
+                    </a>
+                    <p class="text-gray-500 text-xs italic mt-2">
+                        Consultar o dash para contratação assertiva, treinamento inicial e acompanhamento.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ação 2: Pré-Atendimento e CRM -->
+            <div class="bg-white rounded-xl shadow-md p-5 flex items-start space-x-4 transition-all hover:shadow-lg">
+                <input id="task2" type="checkbox" class="task-checkbox h-6 w-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 flex-shrink-0">
+                <div class="flex-1">
+                    <label for="task2" class="block text-lg font-semibold text-gray-800 cursor-pointer">
+                        Estruturar Rotina de Pré-Atendimento e CRM
+                    </label>
+                    <p class="text-gray-600 text-sm mt-1">
+                        Implementar a planilha de registro de leads e definir um responsável por coletar informações dos clientes antes da venda.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ação 3: Treinamento -->
+            <div class="bg-white rounded-xl shadow-md p-5 flex items-start space-x-4 transition-all hover:shadow-lg">
+                <input id="task3" type="checkbox" class="task-checkbox h-6 w-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 flex-shrink-0">
+                <div class="flex-1">
+                    <label for="task3" class="block text-lg font-semibold text-gray-800 cursor-pointer">
+                        Garantir Treinamento da Equipe
+                    </label>
+                    <p class="text-gray-600 text-sm mt-1">
+                        Assegurar que os vendedores assistam à trilha de 3 aulas (acessar trilha de vendas) e realizar a reciclagem sobre o novo roteiro de vídeos.
+                    </p>
+                    <!-- Link Adicionado -->
+                    <a href="https://anamedeiros-tech.github.io/trilhainicialvendas/" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:text-blue-800 hover:underline mt-2 inline-block">
+                        Acessar Trilha de Vendas
+                    </a>
+                    
+                    <!-- Novo link e ênfase adicionados -->
+                    <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30?classId=2854" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:text-blue-800 hover:underline mt-2 inline-block">
+                        Aula: Vendedor Turbo (Posicionamento Digital)
+                    </a>
+                    <p class="text-sm font-semibold text-red-600 mt-2">
+                        Ênfase: Não seja vendedor 007, importância do posicionamento digital!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ação 4: Reunião de Alinhamento -->
+            <div class="bg-white rounded-xl shadow-md p-5 flex items-start space-x-4 transition-all hover:shadow-lg">
+                <input id="task4" type="checkbox" class="task-checkbox h-6 w-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 flex-shrink-0">
+                <div class="flex-1">
+                    <label for="task4" class="block text-lg font-semibold text-gray-800 cursor-pointer">
+                        Reunião de Alinhamento (Vídeo e Redes Sociais)
+                    </label>
+                    <p class="text-gray-600 text-sm mt-1">
+                        <span class="font-semibold text-blue-600">Dia 17, às 16h:</span> Reunião com a equipe para mostrar modelos de vídeo e a importância do posicionamento nas redes sociais.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ação 5: Atualização dos Cadastros -->
+            <div class="bg-white rounded-xl shadow-md p-5 flex items-start space-x-4 transition-all hover:shadow-lg">
+                <input id="task5" type="checkbox" class="task-checkbox h-6 w-6 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mt-1 flex-shrink-0">
+                <div class="flex-1">
+                    <label for="task5" class="block text-lg font-semibold text-gray-800 cursor-pointer">
+                        Atualização dos Cadastros
+                    </label>
+                    <p class="text-gray-600 text-sm mt-1">
+                        Enviar e-mails atualizados dos funcionários atuais para atualização de e-mails na plataforma G30.
+                    </p>
+                </div>
+            </div>
+
+        </div> <!-- Fim da lista de ações -->
+
+    </div> <!-- Fim do container principal -->
+
+    <!-- 4. JavaScript para interatividade -->
+    <script>
+        // Espera o conteúdo da página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Seleciona todos os elementos necessários
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const totalTasks = checkboxes.length;
+
+            // Função para atualizar a barra de progresso
+            function updateProgress() {
+                // Conta quantos checkboxes estão marcados
+                const checkedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+                
+                // Calcula a porcentagem
+                const percentage = totalTasks > 0 ? (checkedTasks / totalTasks) * 100 : 0;
+                
+                // Atualiza a largura da barra de progresso
+                progressBar.style.width = `${percentage}%`;
+                
+                // Atualiza o texto da porcentagem
+                progressText.textContent = `${Math.round(percentage)}%`;
+            }
+
+            // Adiciona um "ouvinte" de evento para cada checkbox
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+
+            // Chama a função uma vez no início para garantir que o 0% seja exibido
+            updateProgress();
+        });
+    </script>
+
+</body>
+</html>
